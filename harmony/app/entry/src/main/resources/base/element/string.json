@@ -2,23 +2,23 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "HarmonyOS RDP client"
+      "value": "HarmonyOS 和 Windows 互联工具"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "FreeRDP client entry"
+      "value": "木枢入口"
     },
     {
       "name": "EntryAbility_label",
-      "value": "FreeRDP"
+      "value": "木枢"
     },
     {
       "name": "read_pasteboard_reason",
-      "value": "Read the local clipboard so FreeRDP can redirect text paste operations to the remote desktop."
+      "value": "读取本地剪贴板，用于在远程桌面会话中同步文本、文件和图片粘贴。"
     },
     {
       "name": "microphone_reason",
-      "value": "Capture microphone audio so FreeRDP can redirect local voice input to the remote desktop."
+      "value": "采集麦克风音频，用于远程桌面音频输入重定向。"
     }
   ]
 }
