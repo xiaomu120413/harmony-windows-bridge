@@ -1,11 +1,11 @@
 import { PrintExtensionAbility, print } from '@kit.BasicServicesKit'
 import { Want } from '@kit.AbilityKit'
-import { RdpLogger } from 'common'
 import {
   addMuHubVirtualPrinter,
   removeMuHubVirtualPrinter,
+  RdpLogger,
   updateMuHubVirtualPrinter
-} from './MuHubVirtualPrinter'
+} from 'common'
 
 const TAG = 'MuHubPrintExtension'
 
