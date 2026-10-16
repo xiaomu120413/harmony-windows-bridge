@@ -50,11 +50,6 @@ void BridgeLogger::Debug(const std::string& line)
     Log(BridgeLogLevel::Debug, line);
 }
 
-void BridgeLogger::DebugPublic(const std::string& line)
-{
-    LogPublic(BridgeLogLevel::Debug, line);
-}
-
 void BridgeLogger::Info(const std::string& line)
 {
     Log(BridgeLogLevel::Info, line);
@@ -68,26 +63,6 @@ void BridgeLogger::Warn(const std::string& line)
 void BridgeLogger::Error(const std::string& line)
 {
     Log(BridgeLogLevel::Error, line);
-}
-
-void EmitHilogDebug(const std::string& line)
-{
-    BridgeLogger::Debug(line);
-}
-
-void EmitHilogInfo(const std::string& line)
-{
-    BridgeLogger::Info(line);
-}
-
-void EmitHilogWarn(const std::string& line)
-{
-    BridgeLogger::Warn(line);
-}
-
-void EmitHilogError(const std::string& line)
-{
-    BridgeLogger::Error(line);
 }
 
 } // namespace rdp_bridge

@@ -9,21 +9,22 @@ $pathTail = $repoRoot.Substring(2).Replace('\', '/')
 $wslRoot = "/mnt/$drive$pathTail"
 
 $cppRoot = "$wslRoot/harmony/app/common/src/main/cpp"
+$testRoot = "$wslRoot/harmony/app/common/src/test/cpp"
 $freeRdpRoot = "$wslRoot/harmony/third_party/FreeRDP"
 $freeRdpInclude = "$wslRoot/harmony/out/ohos-arm64/sysroot/include/freerdp3"
-$resizeTestSource = "$cppRoot/tests/rdp_display_resize_coordinator_test.cpp"
+$resizeTestSource = "$testRoot/rdp_display_resize_coordinator_test.cpp"
 $coordinatorSource = "$cppRoot/session/rdp_display_resize_coordinator.cpp"
 $resizeTestBinary = '/tmp/muhub-rdp-display-resize-test'
-$coalescerTestSource = "$cppRoot/tests/rdp_display_request_coalescer_test.cpp"
+$coalescerTestSource = "$testRoot/rdp_display_request_coalescer_test.cpp"
 $coalescerSource = "$cppRoot/session/rdp_display_request_coalescer.cpp"
 $coalescerTestBinary = '/tmp/muhub-rdp-display-request-coalescer-test'
-$pointerTestSource = "$cppRoot/tests/remote_pointer_text_policy_test.cpp"
+$pointerTestSource = "$testRoot/remote_pointer_text_policy_test.cpp"
 $pointerPolicySource = "$cppRoot/input/remote_pointer_text_policy.cpp"
 $pointerTestBinary = '/tmp/muhub-remote-pointer-text-test'
-$touchTestSource = "$cppRoot/tests/xcomponent_touch_policy_test.cpp"
+$touchTestSource = "$testRoot/xcomponent_touch_policy_test.cpp"
 $touchPolicySource = "$cppRoot/input/xcomponent_touch_policy.cpp"
 $touchTestBinary = '/tmp/muhub-xcomponent-touch-policy-test'
-$geometryTestSource = "$cppRoot/tests/remote_content_geometry_test.cpp"
+$geometryTestSource = "$testRoot/remote_content_geometry_test.cpp"
 $geometryPolicySource = "$cppRoot/surface/remote_content_geometry.cpp"
 $geometryTestBinary = '/tmp/muhub-remote-content-geometry-test'
 $displayTestBinary = '/tmp/muhub-session-display-settings-test'
@@ -120,7 +121,7 @@ foreach ($forbidden in @('XComponent({', 'XComponentController', 'TapGesture', '
 }
 
 $command = "set -e; trap 'rm -f $resizeTestBinary $coalescerTestBinary $pointerTestBinary $touchTestBinary $geometryTestBinary $displayTestBinary' EXIT; " +
-  "g++ -std=c++17 -pthread -I'$cppRoot' '$cppRoot/tests/session_display_settings_test.cpp' '$cppRoot/session/session_display_settings.cpp' -o '$displayTestBinary'; '$displayTestBinary'; " +
+  "g++ -std=c++17 -pthread -I'$cppRoot' '$testRoot/session_display_settings_test.cpp' '$cppRoot/session/session_display_settings.cpp' -o '$displayTestBinary'; '$displayTestBinary'; " +
   "g++ -std=c++17 -pthread " +
   "-I'$cppRoot' -I'$freeRdpRoot' -I'$freeRdpInclude' " +
   "'$resizeTestSource' '$coordinatorSource' -o '$resizeTestBinary'; '$resizeTestBinary'; " +
