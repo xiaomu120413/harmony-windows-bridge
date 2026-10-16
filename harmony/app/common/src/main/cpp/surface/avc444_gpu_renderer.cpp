@@ -315,12 +315,6 @@ bool Avc444GpuRenderer::HasWindowTarget() const
     return window_ != nullptr && surface_ != EGL_NO_SURFACE;
 }
 
-void Avc444GpuRenderer::InvalidateComposedState()
-{
-    hasLuma_ = false;
-    hasChroma_ = false;
-}
-
 bool Avc444GpuRenderer::ApplyLuma(const DecodedFrame& frame, const RECTANGLE_16* rects,
     uint32_t rectCount, std::vector<std::string>& logs)
 {

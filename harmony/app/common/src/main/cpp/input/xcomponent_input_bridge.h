@@ -24,7 +24,6 @@ struct XComponentInputRegisterResult {
 void ConfigureXComponentInputBridge(
     RdpSession* session, RemoteImeClient* remoteIme,
     std::function<void(const std::string&)> log);
-void ResetXComponentInputBridge();
 bool IsXComponentFocused();
 void RefreshXComponentInputDensity();
 void ReleaseAllXComponentInput(const std::string& reason);

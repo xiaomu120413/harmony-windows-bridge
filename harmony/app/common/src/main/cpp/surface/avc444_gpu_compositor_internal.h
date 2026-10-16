@@ -30,7 +30,6 @@ public:
     std::string DebugSummary() const;
 
     static bool CommandLcIsValid(const FREERDP_OHOS_RDPGFX_AVC444_COMMAND_INFO* command);
-    static std::string RectText(const RECTANGLE_16* rect);
 
 private:
     struct State;

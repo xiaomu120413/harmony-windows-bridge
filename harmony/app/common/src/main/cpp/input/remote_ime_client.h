@@ -26,7 +26,6 @@ public:
     bool Open(std::string& message);
     bool HideKeyboard(std::string& message);
     bool Close(std::string& message);
-    bool IsOpen();
     bool IsKeyboardVisible() const;
     void UpdateKeyboardVisibility(bool visible);
 

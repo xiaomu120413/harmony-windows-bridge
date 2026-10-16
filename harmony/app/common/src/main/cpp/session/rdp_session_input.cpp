@@ -105,8 +105,7 @@ bool RdpSessionInput::EnsureQueue(
         api.ohosInputQueueEnqueueText != nullptr &&
         api.ohosInputQueueEnqueueFocusIn != nullptr &&
         api.ohosInputQueueEnqueueReleaseAllKeys != nullptr &&
-        api.ohosInputQueueDrain != nullptr &&
-        api.ohosInputQueueGetDiagnostics != nullptr;
+        api.ohosInputQueueDrain != nullptr;
     if (!complete) {
         message = "FreeRDP OHOS input queue symbols are not loaded";
         LogInputFailure(message, log);
@@ -124,16 +123,6 @@ bool RdpSessionInput::EnsureQueue(
         }
     }
     return true;
-}
-
-FREERDP_OHOS_INPUT_QUEUE_DIAGNOSTICS RdpSessionInput::Diagnostics() const
-{
-    FREERDP_OHOS_INPUT_QUEUE_DIAGNOSTICS diagnostics = {};
-    if (queue_ != nullptr && queueApi_ != nullptr &&
-        queueApi_->ohosInputQueueGetDiagnostics != nullptr) {
-        queueApi_->ohosInputQueueGetDiagnostics(queue_, &diagnostics);
-    }
-    return diagnostics;
 }
 
 bool RdpSessionInput::EnqueuePointer(uint16_t flags, uint16_t x, uint16_t y,
@@ -303,26 +292,6 @@ void RdpSessionInput::Reset()
         queueApi_->ohosInputQueueReset(queue_);
     }
     inputFailureLogCount_.store(0);
-}
-
-uint32_t RdpSessionInput::QueueDepth() const
-{
-    return Diagnostics().depth;
-}
-
-uint32_t RdpSessionInput::QueuedCount() const
-{
-    return Diagnostics().queued;
-}
-
-uint32_t RdpSessionInput::SentCount() const
-{
-    return Diagnostics().sent;
-}
-
-uint32_t RdpSessionInput::DroppedCount() const
-{
-    return Diagnostics().dropped;
 }
 
 void RdpSessionInput::Drain(FreerdpRuntimeApi* api, rdpContext* context,

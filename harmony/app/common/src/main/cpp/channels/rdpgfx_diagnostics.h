@@ -12,15 +12,8 @@ struct RdpgfxFrameProgress {
     uint64_t endFrames = 0;
     uint64_t surfaceCommands = 0;
 };
-
-void SetRdpgfxRuntimeRequest(bool requested, bool h264Requested);
 void SetRdpgfxBridgeAttached(bool attached);
-void IncrementRdpgfxConnected();
-void IncrementRdpgfxDisconnected();
-void IncrementRdpgfxInitFailed();
-void ResetRdpgfxDiagnosticsStats();
 
 RdpgfxFrameProgress SnapshotRdpgfxFrameProgress();
-std::string BuildGraphicsPipelineStatsLog();
 
 } // namespace rdp_bridge

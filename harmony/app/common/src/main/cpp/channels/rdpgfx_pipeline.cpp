@@ -259,8 +259,6 @@ bool ConfigureGraphicsPipelineChannel(
     const GraphicsPipelineConfig &graphicsConfig, const FreerdpLogFn &log,
     std::string &error) {
   (void)settings;
-  SetRdpgfxRuntimeRequest(graphicsConfig.enabled,
-                          graphicsConfig.enabled && graphicsConfig.h264);
   SetRdpgfxBridgeAttached(false);
   g_avc420GpuCompositorConfigured.store(graphicsConfig.enabled &&
                                         graphicsConfig.h264);
@@ -275,7 +273,6 @@ bool ConfigureGraphicsPipelineChannel(
   avc444Callbacks.releaseRenderTarget = callbacks.releaseRenderTarget;
   SharedAvc444GpuCompositor().Configure(g_avc444GpuCompositorConfigured.load(),
                                         log, std::move(avc444Callbacks));
-  ResetRdpgfxDiagnosticsStats();
 
   if (!graphicsConfig.enabled) {
     freerdpOhosRdpgfxBridge *bridge = CurrentOhosRdpgfxBridge();

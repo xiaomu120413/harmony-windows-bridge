@@ -23,28 +23,11 @@ napi_value MakeUint32(napi_env env, uint32_t value)
     return result;
 }
 
-napi_value MakeUint64(napi_env env, uint64_t value)
-{
-    napi_value result = nullptr;
-    napi_create_double(env, static_cast<double>(value), &result);
-    return result;
-}
-
 napi_value MakeObject(napi_env env)
 {
     napi_value result = nullptr;
     napi_create_object(env, &result);
     return result;
-}
-
-napi_value MakeStringArray(napi_env env, const std::vector<std::string>& values)
-{
-    napi_value array = nullptr;
-    napi_create_array_with_length(env, values.size(), &array);
-    for (size_t i = 0; i < values.size(); ++i) {
-        napi_set_element(env, array, i, MakeString(env, values[i]));
-    }
-    return array;
 }
 
 void SetNamed(napi_env env, napi_value object, const char* name, napi_value value)
@@ -65,11 +48,6 @@ void SetBool(napi_env env, napi_value object, const char* name, bool value)
 void SetUint32(napi_env env, napi_value object, const char* name, uint32_t value)
 {
     SetNamed(env, object, name, MakeUint32(env, value));
-}
-
-void SetUint64(napi_env env, napi_value object, const char* name, uint64_t value)
-{
-    SetNamed(env, object, name, MakeUint64(env, value));
 }
 
 std::string GetStringProperty(napi_env env, napi_value object, const char* name)
@@ -116,28 +94,6 @@ uint32_t GetUint32Property(napi_env env, napi_value object, const char* name, ui
     uint32_t result = fallback;
     napi_get_value_uint32(env, value, &result);
     return result;
-}
-
-int32_t GetInt32Property(napi_env env, napi_value object, const char* name, int32_t fallback)
-{
-    bool hasProperty = false;
-    napi_has_named_property(env, object, name, &hasProperty);
-    if (!hasProperty) {
-        return fallback;
-    }
-
-    napi_value value = nullptr;
-    napi_get_named_property(env, object, name, &value);
-
-    napi_valuetype type = napi_undefined;
-    napi_typeof(env, value, &type);
-    if (type != napi_number) {
-        return fallback;
-    }
-
-    int32_t out = fallback;
-    napi_get_value_int32(env, value, &out);
-    return out;
 }
 
 bool GetBoolProperty(napi_env env, napi_value object, const char* name, bool fallback)

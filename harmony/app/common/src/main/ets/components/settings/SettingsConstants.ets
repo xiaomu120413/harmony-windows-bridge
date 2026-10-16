@@ -1,7 +1,6 @@
 import { SettingsAppearanceMode, SettingsStatusTone } from './SettingsTypes'
 
 export const REMOTE_FILES_SHARED_DIR_STORAGE_KEY: string = 'remoteFilesSharedDirPath'
-export const REMOTE_FILES_SHARED_DIR_NAME: string = 'com.muhub.desktop'
 
 export class SettingsRoute {
   static readonly SETTINGS: string = 'settings'

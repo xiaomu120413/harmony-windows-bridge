@@ -103,18 +103,6 @@ std::vector<std::string> BuildGraphicsFallbackModes(const ConnectParams& params)
     return modes;
 }
 
-std::string JoinGraphicsModes(const std::vector<std::string>& modes)
-{
-    std::ostringstream stream;
-    for (size_t i = 0; i < modes.size(); ++i) {
-        if (i > 0) {
-            stream << " -> ";
-        }
-        stream << modes[i];
-    }
-    return stream.str();
-}
-
 bool ShouldRetryGraphicsFallback(const RdpSessionRunResult& session, bool attemptConnected,
     const std::string& failedMode, size_t attemptIndex, size_t attemptCount)
 {

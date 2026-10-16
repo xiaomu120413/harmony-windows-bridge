@@ -54,11 +54,6 @@ public:
     bool SendFocusIn(uint16_t toggleStates, std::string& message);
     bool ReleaseAllKeys(std::string& message);
 
-    uint32_t InputQueueDepth() const;
-    uint32_t InputQueuedCount() const;
-    uint32_t InputSentCount() const;
-    uint32_t InputDroppedCount() const;
-
     bool RequestCurrentFrameRender(const std::string& reason, std::string& message);
     bool RequestDynamicDesktopResize(uint32_t width, uint32_t height, const std::string& reason,
         std::string& message);

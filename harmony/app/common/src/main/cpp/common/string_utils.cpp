@@ -13,60 +13,10 @@
 
 namespace rdp_bridge {
 
-bool ParseUInt32(const std::string& value, uint32_t& result)
-{
-    if (value.empty()) {
-        return false;
-    }
-
-    char* end = nullptr;
-    errno = 0;
-    unsigned long parsed = std::strtoul(value.c_str(), &end, 10);
-    if (errno != 0 || end == value.c_str() || *end != '\0' || parsed > UINT32_MAX) {
-        return false;
-    }
-
-    result = static_cast<uint32_t>(parsed);
-    return true;
-}
-
-bool ParsePort(const std::string& value, uint32_t& port)
-{
-    uint32_t parsed = 0;
-    if (!ParseUInt32(value, parsed) || parsed == 0 || parsed > 65535) {
-        return false;
-    }
-    port = parsed;
-    return true;
-}
-
 bool IsAutoResolution(const std::string& value)
 {
     const std::string normalized = ToLowerAscii(TrimAscii(value));
     return normalized.empty() || normalized == "auto" || normalized == "window";
-}
-
-bool ParseResolution(const std::string& value, uint32_t& width, uint32_t& height)
-{
-    size_t separator = value.find('x');
-    if (separator == std::string::npos) {
-        separator = value.find('X');
-    }
-    if (separator == std::string::npos) {
-        return false;
-    }
-
-    uint32_t parsedWidth = 0;
-    uint32_t parsedHeight = 0;
-    if (!ParseUInt32(value.substr(0, separator), parsedWidth) ||
-        !ParseUInt32(value.substr(separator + 1), parsedHeight) ||
-        parsedWidth < 320 || parsedHeight < 240) {
-        return false;
-    }
-
-    width = parsedWidth;
-    height = parsedHeight;
-    return true;
 }
 
 std::string ToLowerAscii(std::string value)
@@ -89,14 +39,6 @@ std::string TrimAscii(const std::string& value)
         --end;
     }
     return value.substr(start, end - start);
-}
-
-std::string TrimTrailingSlashes(std::string value)
-{
-    while (value.size() > 1 && value.back() == '/') {
-        value.pop_back();
-    }
-    return value;
 }
 
 std::string JoinPath(const std::string& base, const std::string& child)

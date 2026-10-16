@@ -178,7 +178,6 @@ public:
     bool ReadyToPresent() const;
     std::string DebugState() const;
     bool HasWindowTarget() const;
-    void InvalidateComposedState();
     bool ApplyLuma(const DecodedFrame& frame, const RECTANGLE_16* rects, uint32_t rectCount,
         std::vector<std::string>& logs);
     bool ApplyChromaV1(const DecodedFrame& frame, const RECTANGLE_16* rects, uint32_t rectCount,

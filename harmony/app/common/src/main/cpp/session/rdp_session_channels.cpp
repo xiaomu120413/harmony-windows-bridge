@@ -474,10 +474,8 @@ void RdpSessionChannels::AttachGraphicsPipeline(RdpgfxClientContext* gfx)
         if (gfx == nullptr) {
             message = "rdpgfx connected without client context";
         } else if (activeApi_ == nullptr || activeContext_ == nullptr || activeContext_->gdi == nullptr) {
-            IncrementRdpgfxInitFailed();
             message = "rdpgfx connected before GDI context was ready";
         } else if (activeApi_->gdiGraphicsPipelineInit == nullptr) {
-            IncrementRdpgfxInitFailed();
             message = "rdpgfx GDI pipeline init symbol unavailable";
         } else {
             if (activeGfx_ != nullptr && activeGfx_ != gfx) {
@@ -487,11 +485,9 @@ void RdpSessionChannels::AttachGraphicsPipeline(RdpgfxClientContext* gfx)
                 InstallRdpgfxDiagnosticsHooks(gfx);
                 activeGfx_ = gfx;
                 SetRdpgfxBridgeAttached(true);
-                IncrementRdpgfxConnected();
                 attached = true;
                 message = "rdpgfx connected to FreeRDP GDI graphics pipeline";
             } else {
-                IncrementRdpgfxInitFailed();
                 message = "rdpgfx GDI graphics pipeline init failed";
             }
         }
@@ -525,7 +521,6 @@ bool RdpSessionChannels::DetachGraphicsPipelineLocked(RdpgfxClientContext* gfx)
     }
     activeGfx_ = nullptr;
     SetRdpgfxBridgeAttached(false);
-    IncrementRdpgfxDisconnected();
     return true;
 }
 

@@ -65,10 +65,6 @@ public:
     using GdiGraphicsPipelineUninitFn = void (*)(rdpGdi*, RdpgfxClientContext*);
     using RdpgfxClientContextNewFn = RdpgfxClientContext* (*)(rdpContext*);
     using RdpgfxClientContextFreeFn = void (*)(RdpgfxClientContext*);
-    using RdpsndOhosGetStatsFn = BOOL (*)(UINT64*, UINT64*, UINT64*, UINT64*, UINT64*, UINT64*,
-        UINT64*, UINT64*, UINT32*, UINT16*, UINT16*, UINT32*);
-    using RdpsndOhosGetDiagnosticsFn = const char* (*)();
-    using AudinOhosGetDiagnosticsFn = const char* (*)();
     using AudinOhosPermissionRequestFn = BOOL (*)(void*, UINT32);
     using AudinOhosSetPermissionCallbackFn = BOOL (*)(AudinOhosPermissionRequestFn, void*);
     using RdpecamOhosPermissionRequestFn = BOOL (*)(void*, UINT32);
@@ -76,7 +72,6 @@ public:
     using OhosLocationPermissionRequestFn = BOOL (*)(void*, UINT32);
     using OhosLocationSetPermissionCallbackFn =
         BOOL (*)(OhosLocationPermissionRequestFn, void*);
-    using RdpsndClientGetDiagnosticsFn = const char* (*)();
     using OhosClipboardNewFn = freerdpOhosClipboard* (*)();
     using OhosClipboardRegisterFn = BOOL (*)(freerdpOhosClipboard*, rdpContext*,
         const FREERDP_OHOS_CLIPBOARD_CONFIG*, char*, size_t);
@@ -104,8 +99,6 @@ public:
     using OhosInputQueueEnqueueReleaseAllKeysFn = BOOL (*)(
         freerdpOhosInputQueue*, char*, size_t);
     using OhosInputQueueDrainFn = BOOL (*)(freerdpOhosInputQueue*, rdpContext*, char*, size_t);
-    using OhosInputQueueGetDiagnosticsFn = BOOL (*)(
-        freerdpOhosInputQueue*, FREERDP_OHOS_INPUT_QUEUE_DIAGNOSTICS*);
     using OhosGraphicsConfigFromModeFn = FREERDP_OHOS_GRAPHICS_CONFIG (*)(const char*);
     using OhosGraphicsFallbackModesFn = size_t (*)(const char*, const char**, size_t);
     using OhosGraphicsShouldRetryFallbackFn = BOOL (*)(BOOL, BOOL, const char*, size_t, size_t,
@@ -156,7 +149,6 @@ public:
         const FREERDP_OHOS_SESSION_RESIZE_REQUEST*, FREERDP_OHOS_SESSION_RESIZE_RESULT*, char*,
         size_t);
     using OhosSessionGetDiagnosticsFn = const char* (*)(freerdpOhosSession*);
-    using OhosAvcodecGetDiagnosticsFn = const char* (*)();
     AbortConnectContextFn abortConnectContext = nullptr;
     GetLastErrorFn getLastError = nullptr;
     GetLastErrorTextFn getLastErrorName = nullptr;
@@ -177,13 +169,9 @@ public:
     GdiGraphicsPipelineUninitFn gdiGraphicsPipelineUninit = nullptr;
     RdpgfxClientContextNewFn rdpgfxClientContextNew = nullptr;
     RdpgfxClientContextFreeFn rdpgfxClientContextFree = nullptr;
-    RdpsndOhosGetStatsFn rdpsndOhosGetStats = nullptr;
-    RdpsndOhosGetDiagnosticsFn rdpsndOhosGetDiagnostics = nullptr;
-    AudinOhosGetDiagnosticsFn audinOhosGetDiagnostics = nullptr;
     AudinOhosSetPermissionCallbackFn audinOhosSetPermissionCallback = nullptr;
     RdpecamOhosSetPermissionCallbackFn rdpecamOhosSetPermissionCallback = nullptr;
     OhosLocationSetPermissionCallbackFn ohosLocationSetPermissionCallback = nullptr;
-    RdpsndClientGetDiagnosticsFn rdpsndClientGetDiagnostics = nullptr;
     OhosClipboardNewFn ohosClipboardNew = nullptr;
     OhosClipboardRegisterFn ohosClipboardRegister = nullptr;
     OhosClipboardFreeFn ohosClipboardFree = nullptr;
@@ -201,7 +189,6 @@ public:
     OhosInputQueueEnqueueFocusInFn ohosInputQueueEnqueueFocusIn = nullptr;
     OhosInputQueueEnqueueReleaseAllKeysFn ohosInputQueueEnqueueReleaseAllKeys = nullptr;
     OhosInputQueueDrainFn ohosInputQueueDrain = nullptr;
-    OhosInputQueueGetDiagnosticsFn ohosInputQueueGetDiagnostics = nullptr;
     OhosGraphicsConfigFromModeFn ohosGraphicsConfigFromMode = nullptr;
     OhosGraphicsFallbackModesFn ohosGraphicsFallbackModes = nullptr;
     OhosGraphicsShouldRetryFallbackFn ohosGraphicsShouldRetryFallback = nullptr;
@@ -235,7 +222,6 @@ public:
     OhosSessionSetMonitorLayoutFn ohosSessionSetMonitorLayout = nullptr;
     OhosSessionResizeExFn ohosSessionResizeEx = nullptr;
     OhosSessionGetDiagnosticsFn ohosSessionGetDiagnostics = nullptr;
-    OhosAvcodecGetDiagnosticsFn ohosAvcodecGetDiagnostics = nullptr;
 
 private:
     template <typename Fn>
@@ -294,15 +280,6 @@ private:
     void* freerdpClientHandle_ = nullptr;
     bool loaded_ = false;
 };
-
-bool SetFreerdpString(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_String key, const std::string& value, const char* name,
-    std::string& error);
-bool SetFreerdpUint32(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_UInt32 key, uint32_t value, const char* name, std::string& error);
-bool SetFreerdpBool(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_Bool key, bool value, const char* name, std::string& error);
-std::string LastErrorMessage(FreerdpRuntimeApi& api, uint32_t code);
 
 FreerdpRuntimeApi& SharedFreerdpRuntimeApi();
 bool EnsureFreerdpRuntimeLoaded(FreerdpRuntimeApi& api, std::string& error);

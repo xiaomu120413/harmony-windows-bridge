@@ -99,16 +99,12 @@ bool FreerdpRuntimeApi::Load(std::string& error)
         LoadOptionalFreerdpSymbol("freerdp_image_copy_from_pointer_data", imageCopyFromPointerData);
         LoadOptionalClientSymbol("rdpgfx_client_context_new", rdpgfxClientContextNew);
         LoadOptionalClientSymbol("rdpgfx_client_context_free", rdpgfxClientContextFree);
-        LoadOptionalClientSymbol("freerdp_rdpsnd_ohos_get_stats", rdpsndOhosGetStats);
-        LoadOptionalClientSymbol("freerdp_rdpsnd_ohos_get_diagnostics", rdpsndOhosGetDiagnostics);
-        LoadOptionalClientSymbol("freerdp_audin_ohos_get_diagnostics", audinOhosGetDiagnostics);
         LoadOptionalClientSymbol("freerdp_audin_ohos_set_permission_callback",
             audinOhosSetPermissionCallback);
         LoadOptionalClientSymbol("freerdp_rdpecam_ohos_set_permission_callback",
             rdpecamOhosSetPermissionCallback);
         LoadOptionalClientSymbol("freerdp_ohos_location_set_permission_callback",
             ohosLocationSetPermissionCallback);
-        LoadOptionalClientSymbol("freerdp_rdpsnd_client_get_diagnostics", rdpsndClientGetDiagnostics);
         LoadOptionalClientSymbol("freerdp_ohos_clipboard_new", ohosClipboardNew);
         LoadOptionalClientSymbol("freerdp_ohos_clipboard_register", ohosClipboardRegister);
         LoadOptionalClientSymbol("freerdp_ohos_clipboard_free", ohosClipboardFree);
@@ -135,8 +131,6 @@ bool FreerdpRuntimeApi::Load(std::string& error)
         LoadOptionalClientSymbol("freerdp_ohos_input_queue_enqueue_release_all_keys",
             ohosInputQueueEnqueueReleaseAllKeys);
         LoadOptionalClientSymbol("freerdp_ohos_input_queue_drain", ohosInputQueueDrain);
-        LoadOptionalClientSymbol("freerdp_ohos_input_queue_get_diagnostics",
-            ohosInputQueueGetDiagnostics);
         LoadOptionalClientSymbol("freerdp_ohos_graphics_config_from_mode",
             ohosGraphicsConfigFromMode);
         LoadOptionalClientSymbol("freerdp_ohos_graphics_fallback_modes",
@@ -200,8 +194,6 @@ bool FreerdpRuntimeApi::Load(std::string& error)
             ohosSessionResizeEx);
         LoadOptionalClientSymbol("freerdp_ohos_session_get_diagnostics",
             ohosSessionGetDiagnostics);
-        LoadOptionalFreerdpSymbol("freerdp_ohos_avcodec_get_diagnostics",
-            ohosAvcodecGetDiagnostics);
     }
     return loaded_;
 }
@@ -237,53 +229,6 @@ void* FreerdpRuntimeApi::LoadOptionalSymbolFrom(void* handle, const char* name)
         return symbol;
     }
     return nullptr;
-}
-
-bool SetFreerdpString(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_String key, const std::string& value, const char* name,
-    std::string& error)
-{
-    if (api.settingsSetString(settings, key, value.c_str())) {
-        return true;
-    }
-    error = std::string("set ") + name + " failed";
-    return false;
-}
-
-bool SetFreerdpUint32(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_UInt32 key, uint32_t value, const char* name, std::string& error)
-{
-    if (api.settingsSetUint32(settings, key, value)) {
-        return true;
-    }
-    error = std::string("set ") + name + " failed";
-    return false;
-}
-
-bool SetFreerdpBool(FreerdpRuntimeApi& api, rdpSettings* settings,
-    FreeRDP_Settings_Keys_Bool key, bool value, const char* name, std::string& error)
-{
-    if (api.settingsSetBool(settings, key, value ? TRUE : FALSE)) {
-        return true;
-    }
-    error = std::string("set ") + name + " failed";
-    return false;
-}
-
-std::string LastErrorMessage(FreerdpRuntimeApi& api, uint32_t code)
-{
-    const char* name = api.getLastErrorName == nullptr ? nullptr : api.getLastErrorName(code);
-    const char* text = api.getLastErrorString == nullptr ? nullptr : api.getLastErrorString(code);
-
-    std::string result = name == nullptr ? "UNKNOWN" : name;
-    result += " [";
-    result += Hex32(code);
-    result += "]";
-    if (text != nullptr && text[0] != '\0') {
-        result += " ";
-        result += text;
-    }
-    return result;
 }
 
 FreerdpRuntimeApi& SharedFreerdpRuntimeApi()

@@ -283,12 +283,6 @@ bool RemoteImeClient::HideKeyboard(std::string& message)
     return hideResult == IME_ERR_OK;
 }
 
-bool RemoteImeClient::IsOpen()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    return inputMethodProxy_ != nullptr;
-}
-
 bool RemoteImeClient::IsKeyboardVisible() const
 {
     return keyboardVisible_.load();

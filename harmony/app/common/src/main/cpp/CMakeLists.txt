@@ -72,7 +72,6 @@ endif()
 
 add_library(rdpclient SHARED
     common/bridge_log.cpp
-    channels/audio_diagnostics.cpp
     channels/clipboard_bridge.cpp
     channels/rdpgfx_diagnostics.cpp
     channels/rdpgfx_pipeline.cpp

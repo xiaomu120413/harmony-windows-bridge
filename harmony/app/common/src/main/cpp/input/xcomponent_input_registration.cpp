@@ -166,17 +166,6 @@ void ReleaseAllXComponentInput(const std::string& reason)
     }
 }
 
-void ResetXComponentInputBridge()
-{
-    ReleaseAllXComponentInput("bridgeReset");
-    g_xcomponentFocused.store(false);
-    ResetRemotePointerTextDetector();
-    if (g_remoteIme != nullptr) {
-        std::string message;
-        (void)g_remoteIme->Close(message);
-    }
-}
-
 bool IsXComponentFocused()
 {
     return g_xcomponentFocused.load();

@@ -43,17 +43,11 @@ public:
     void Clear();
     void Reset();
 
-    uint32_t QueueDepth() const;
-    uint32_t QueuedCount() const;
-    uint32_t SentCount() const;
-    uint32_t DroppedCount() const;
-
     void Drain(FreerdpRuntimeApi* api, rdpContext* context,
         const std::function<void(const std::string&)>& log);
 
 private:
     bool EnsureQueue(std::string& message, const std::function<void(const std::string&)>& log);
-    FREERDP_OHOS_INPUT_QUEUE_DIAGNOSTICS Diagnostics() const;
 
     FreerdpRuntimeApi* queueApi_ = nullptr;
     freerdpOhosInputQueue* queue_ = nullptr;

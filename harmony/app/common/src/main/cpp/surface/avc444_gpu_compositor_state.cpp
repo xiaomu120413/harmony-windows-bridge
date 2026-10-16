@@ -18,11 +18,6 @@ bool Avc444GpuCompositorImpl::CommandLcIsValid(
     return IsValidLcForCommand(command);
 }
 
-std::string Avc444GpuCompositorImpl::RectText(const RECTANGLE_16* rect)
-{
-    return FormatRectText(rect);
-}
-
 // ---------------------------------------------------------------------------
 // Avc444GpuCompositorImpl::State method bodies.
 // ---------------------------------------------------------------------------

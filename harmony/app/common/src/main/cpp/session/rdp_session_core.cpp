@@ -792,26 +792,6 @@ bool RdpSession::ReleaseAllKeys(std::string& message)
     return impl_->ReleaseAllKeys(message);
 }
 
-uint32_t RdpSession::InputQueueDepth() const
-{
-    return impl_->input.QueueDepth();
-}
-
-uint32_t RdpSession::InputQueuedCount() const
-{
-    return impl_->input.QueuedCount();
-}
-
-uint32_t RdpSession::InputSentCount() const
-{
-    return impl_->input.SentCount();
-}
-
-uint32_t RdpSession::InputDroppedCount() const
-{
-    return impl_->input.DroppedCount();
-}
-
 bool RdpSession::RequestCurrentFrameRender(const std::string& reason, std::string& message)
 {
     return impl_->RequestCurrentFrameRender(reason, message);

@@ -3,7 +3,6 @@ import { RdpLogger } from '../rdp/RdpLogger'
 
 const TAG = 'MuHubVirtualPrinter'
 
-export const MUHUB_PRINT_EXTENSION_BUNDLE = 'com.muhub.desktop'
 export const MUHUB_VIRTUAL_PRINTER_ID = 'muhub.windows.rdp.printer'
 export const MUHUB_PRINTER_DEVICE_URI = 'rdpdr://muhub/windows-printer'
 
@@ -74,13 +73,5 @@ export function removeMuHubVirtualPrinter(reason: string): void {
     .then(() => RdpLogger.info(`${TAG} removed virtual printer reason=${reason}`))
     .catch((error: Error) => {
       RdpLogger.warn(`${TAG} remove virtual printer failed reason=${reason}: ${JSON.stringify(error)}`)
-    })
-}
-
-export function startMuHubPrintDiscovery(reason: string): void {
-  print.startDiscoverPrinter([MUHUB_PRINT_EXTENSION_BUNDLE])
-    .then(() => RdpLogger.info(`${TAG} started print discovery reason=${reason}`))
-    .catch((error: Error) => {
-      RdpLogger.error(`${TAG} start print discovery failed reason=${reason}: ${JSON.stringify(error)}`)
     })
 }
