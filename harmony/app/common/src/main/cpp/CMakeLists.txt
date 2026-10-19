@@ -91,6 +91,8 @@ add_library(rdpclient SHARED
     napi/clipboard_permission_bridge.cpp
     napi/location_bridge.cpp
     session/freerdp_session_runner.cpp
+    session/network_quality.cpp
+    session/network_quality_observer.cpp
     freerdp/freerdp_gdi_bridge.cpp
     freerdp/freerdp_runtime.cpp
     freerdp/graphics_config.cpp

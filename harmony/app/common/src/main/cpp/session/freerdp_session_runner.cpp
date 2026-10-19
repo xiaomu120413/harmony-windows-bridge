@@ -1,4 +1,5 @@
 #include "session/freerdp_session_runner.h"
+#include "session/network_quality_observer.h"
 
 #include "common/bridge_log.h"
 #include "channels/clipboard_bridge.h"
@@ -66,6 +67,7 @@ struct OhosSessionAdapter {
     const FreerdpInputPumpFn& pumpInput;
     std::atomic_bool& running;
     HarmonyClipboardBridge clipboardBridge;
+    NetworkQualityObserver networkQuality;
     bool activeSet = false;
     bool connected = false;
     bool remoteLoginWaiting = false;
@@ -91,6 +93,10 @@ struct OhosSessionAdapter {
 
         setActive(&api, instance, context, session);
         activeSet = true;
+
+        // Observe protocol-reported RTT only; never start an additional speed test.
+        // Keep FreeRDP's existing NetworkAutoDetect setting unchanged.
+        networkQuality.Attach(context->autodetect);
 
         std::string error;
         if (!ConfigureAvc420SurfaceOutput(api, graphicsConfig, log, error) ||
@@ -265,6 +271,7 @@ struct OhosSessionAdapter {
 
     void Teardown(freerdp* instance, rdpContext*)
     {
+        networkQuality.Detach();
         ResetAvcSurfaceOutput(api);
         clipboardBridge.Uninitialize();
         ClearRdpDesktopSize();

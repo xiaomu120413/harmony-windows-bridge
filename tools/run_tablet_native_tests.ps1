@@ -28,6 +28,7 @@ $geometryTestSource = "$testRoot/remote_content_geometry_test.cpp"
 $geometryPolicySource = "$cppRoot/surface/remote_content_geometry.cpp"
 $geometryTestBinary = '/tmp/muhub-remote-content-geometry-test'
 $displayTestBinary = '/tmp/muhub-session-display-settings-test'
+$qualityTestBinary = '/tmp/muhub-network-quality-test'
 
 $napiExportsSource = Join-Path $repoRoot 'harmony/app/common/src/main/cpp/napi/napi_exports.cpp'
 $napiExportsText = Get-Content -Raw -Encoding utf8 $napiExportsSource
@@ -120,7 +121,8 @@ foreach ($forbidden in @('XComponent({', 'XComponentController', 'TapGesture', '
   }
 }
 
-$command = "set -e; trap 'rm -f $resizeTestBinary $coalescerTestBinary $pointerTestBinary $touchTestBinary $geometryTestBinary $displayTestBinary' EXIT; " +
+$command = "set -e; trap 'rm -f $resizeTestBinary $coalescerTestBinary $pointerTestBinary $touchTestBinary $geometryTestBinary $displayTestBinary $qualityTestBinary' EXIT; " +
+  "g++ -std=c++17 -pthread -I'$cppRoot' -I'$freeRdpInclude' -I'$wslRoot/harmony/out/ohos-arm64/sysroot/include/winpr3' '$testRoot/network_quality_test.cpp' '$cppRoot/session/network_quality.cpp' '$cppRoot/session/network_quality_observer.cpp' -o '$qualityTestBinary'; '$qualityTestBinary'; " +
   "g++ -std=c++17 -pthread -I'$cppRoot' '$testRoot/session_display_settings_test.cpp' '$cppRoot/session/session_display_settings.cpp' -o '$displayTestBinary'; '$displayTestBinary'; " +
   "g++ -std=c++17 -pthread " +
   "-I'$cppRoot' -I'$freeRdpRoot' -I'$freeRdpInclude' " +

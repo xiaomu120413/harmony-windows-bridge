@@ -1,6 +1,7 @@
 import { SettingsTheme } from '../settings/SettingsTheme'
 
 export interface SessionDisplayState {
+  networkQuality: number
   connected: boolean
   multimon: boolean
   pending: boolean
@@ -19,7 +20,7 @@ export interface SessionDisplayResult {
 }
 
 export function emptySessionDisplayState(): SessionDisplayState {
-  return { connected: false, multimon: false, pending: false, mode: 'follow', status: 'Idle',
+  return { networkQuality: 0, connected: false, multimon: false, pending: false, mode: 'follow', status: 'Idle',
     requestedWidth: 0, requestedHeight: 0, actualWidth: 0, actualHeight: 0 }
 }
 
@@ -46,6 +47,7 @@ export struct SessionToolbar {
   @State private actual: string = '等待画面'
   @State private statusText: string = ''
   @State private feedback: string = ''
+  @State private networkQuality: number = 0
   private hovering: boolean = false
   private focused: boolean = false
   private pressing: boolean = false
@@ -53,12 +55,53 @@ export struct SessionToolbar {
   private hoverTimer: number = -1
   private hideTimer: number = -1
   private pollTimer: number = -1
+  private qualityTimer: number = -1
 
-  aboutToAppear(): void { this.disposed = false }
+  aboutToAppear(): void {
+    this.disposed = false
+    this.readQuality()
+    clearInterval(this.qualityTimer)
+    this.qualityTimer = setInterval(() => { this.readQuality() }, 1000)
+  }
 
   aboutToDisappear(): void {
     this.disposed = true
     this.clearTimers()
+    clearInterval(this.qualityTimer)
+    this.qualityTimer = -1
+    this.networkQuality = 0
+  }
+
+  private readQuality(): void {
+    if (this.disposed) { return }
+    const state = this.getDisplayState()
+    this.networkQuality = state.connected && state.networkQuality >= 1 && state.networkQuality <= 3 ?
+      state.networkQuality : 0
+  }
+
+  private signalColor(bar: number): string {
+    if (bar > this.networkQuality) { return this.isDark ? '#64748B' : '#94A3B8' }
+    if (this.networkQuality === 3) { return this.isDark ? '#4ADE80' : '#15803D' }
+    if (this.networkQuality === 2) { return this.isDark ? '#FACC15' : '#A16207' }
+    return this.isDark ? '#F87171' : '#DC2626'
+  }
+
+  private signalAccessibility(): string {
+    if (this.networkQuality === 3) { return '连接质量良好' }
+    if (this.networkQuality === 2) { return '连接质量一般' }
+    if (this.networkQuality === 1) { return '连接质量较差' }
+    return '暂无连接质量数据'
+  }
+
+  @Builder
+  signalIcon() {
+    Row({ space: 3 }) {
+      Column().width(4).height(6).borderRadius(1).backgroundColor(this.signalColor(1))
+      Column().width(4).height(11).borderRadius(1).backgroundColor(this.signalColor(2))
+      Column().width(4).height(16).borderRadius(1).backgroundColor(this.signalColor(3))
+    }
+    .height(20).alignItems(VerticalAlign.Bottom)
+    .accessibilityGroup(true).accessibilityText(this.signalAccessibility())
   }
 
   private clearTimers(): void {
@@ -139,19 +182,25 @@ export struct SessionToolbar {
   build() {
     Column() {
       if (!this.expanded) {
-        Button('显示设置')
+        Button() {
+          Row({ space: 8 }) {
+            this.signalIcon()
+            Text('显示设置').fontSize(13).fontColor(SettingsTheme.primaryText(this.isDark))
+          }.padding({ left: 12, right: 12 })
+        }
           .height(48)
           .fontSize(13)
           .fontColor(SettingsTheme.primaryText(this.isDark))
           .backgroundColor(SettingsTheme.cardBackground(this.isDark))
           .borderRadius({ bottomLeft: 12, bottomRight: 12 })
-          .accessibilityText('展开远程显示设置')
+          .accessibilityText(`展开远程显示设置，${this.signalAccessibility()}`)
           .hitTestBehavior(HitTestMode.Block)
           .onHover((inside: boolean) => { this.hover(inside) })
           .onClick(() => { this.open() })
       } else {
         Column({ space: 8 }) {
           Row({ space: 8 }) {
+            this.signalIcon()
             Text('远程显示')
               .fontSize(16).fontWeight(FontWeight.Medium)
               .fontColor(SettingsTheme.primaryText(this.isDark)).layoutWeight(1)

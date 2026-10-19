@@ -1,6 +1,7 @@
 #include "napi/display_settings_exports.h"
 #include "napi/native_bridge_context.h"
 #include "napi/napi_utils.h"
+#include "session/network_quality.h"
 #include <cmath>
 
 namespace rdp_bridge {
@@ -9,7 +10,10 @@ napi_value Get(napi_env env, napi_callback_info)
 {
     const auto state = DisplaySettings().Snapshot();
     auto value = MakeObject(env);
-    SetBool(env, value, "connected", BridgeSession().IsConnected());
+    const bool connected = BridgeSession().IsConnected();
+    SetBool(env, value, "connected", connected);
+    SetUint32(env, value, "networkQuality", static_cast<uint32_t>(connected ?
+        SessionNetworkQuality().Snapshot(NetworkQualityNowMs()) : NetworkQuality::Unknown));
     SetBool(env, value, "multimon", state.multimon);
     SetBool(env, value, "pending", state.pending);
     SetString(env, value, "mode", state.fixed ? "fixed" : "follow");

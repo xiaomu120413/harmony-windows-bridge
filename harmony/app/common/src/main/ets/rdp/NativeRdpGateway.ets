@@ -19,6 +19,7 @@ export interface NativeCommandResult {
 }
 
 export interface NativeDisplaySettings {
+  networkQuality: number
   connected: boolean
   multimon: boolean
   pending: boolean
