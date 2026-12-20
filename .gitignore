@@ -18,6 +18,13 @@ tools/hapsigner/*.bat
 # Signing decryption material (team-private, see docs/signing-material-removal-plan.md)
 tools/app/material/
 
+# Signing identities: keystores, certs, profiles (rotate via AGC; distribute privately)
+tools/app/
+tools/hapsigner/*.p12
+tools/hapsigner/*.pem
+tools/hapsigner/*.p7b
+.signing-backup/
+
 # HarmonyOS local build output
 .hvigor/
 harmony/app/.hvigor/
