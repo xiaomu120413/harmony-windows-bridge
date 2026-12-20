@@ -60,3 +60,14 @@ tools/app/material/
 - 轮换准备：已用 keytool 生成 `tools/app/muhub-new.p12`（EC secp256r1，25 年）+ `muhub-new.csr`，强随机密码存 `.signing-backup/muhub-new-password.txt`（均不入库）。
 - 待用户执行：① AGC 用新 CSR 签发 debug/release 证书与 profile 并替换旧材料（旧 p12 自 2026-05-26 起公开，且 M1 泄露的 material 可解密 build-profile 旧密码，旧密钥应视为已泄露，勿复用）；② 密码经 env（HAP_STORE_PASSWORD/HAP_KEY_PASSWORD）或 DevEco 重新加密注入；③ 联系 GitHub Support 清除旧历史的缓存视图与 fork（同 M1 待办）。
 - 副作用披露：force-push 一并公开了此前唯一未推送的提交「feat: display passive RDP connection quality as signal bars」（重写后哈希随历史变化）；全部提交 SHA 已改变，旧哈希引用（CHANGELOG 等）失效。
+
+### M2 后续：GitHub Support 缓存清除请求（待用户提交）
+
+仓库当前无 fork（2026-12-20 经 API 核实 forks_count=0）。force-push 后旧提交对象仍可能经 GitHub 缓存/旧 SHA 访问，需在 support.github.com 提交清除请求，要点：
+
+- 仓库：`xiaomu120413/harmony-windows-bridge`
+- 请求清除 2026-12-20 force-push 之前的全部历史缓存与可访问对象（旧 head `8cf9f97` 及更早，含 M1 重写前的 `e3a85d7` 系历史）。
+- 涉及敏感路径：`tools/app/muhub.p12`、`muhub.csr`、`muhub_debug.cer`、`muhub_debugDebug.p7b`、`muhub_release.cer`、`muhub_releaseRelease.p7b`、`tools/hapsigner/OpenHarmony.p12`、`OpenHarmonyApplication.pem`、`OpenHarmonyProfileDebug.pem`、`ohos_provision_debug.p7b`、历史中的 `freerdp-normal-profile.p7b`，以及 M1 已移除的 `tools/app/material/`。
+- 说明：密钥材料已公开暴露，正在 AGC 轮换；请清除缓存视图并确认旧 SHA 不再可访问。
+
+AGC 轮换步骤：用 `tools/app/muhub-new.csr` 在 AppGallery Connect 申请新的调试/发布证书 → 下载新 cer 与对应 debug/release profile → 替换 `tools/app/` 旧材料 → 脚本参数或 env 注入新密码（`.signing-backup/muhub-new-password.txt`）→ 重新签名验证安装。旧 muhub.p12 视为已泄露，不再用于任何新签名。
