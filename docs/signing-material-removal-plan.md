@@ -51,3 +51,12 @@ tools/app/material/
 - **backup-m1-filterrepo 分支**：保留重写前历史（含 material），建议确认无需恢复后 `git branch -D backup-m1-filterrepo` 删除 + `git reflog expire --expire=now --all && git gc --prune=now` 清本地残留对象。
 - **本地 material**：从备份 `C:\Users\mu\Desktop\code\demo-material-backup` 恢复到 `tools/app/material/`（`.gitignore` 已忽略，不入 git）。
 - 代码层 `signing-passwords.ps1` 已支持 env 注入（L4 修复）。
+
+## M2：签名身份出库与轮换准备（2026-12-20 执行）
+
+- 范围扩大：除 material 外，`tools/app/{muhub.p12,muhub.csr,muhub_debug.cer,muhub_debugDebug.p7b,muhub_release.cer,muhub_releaseRelease.p7b}`、`tools/hapsigner/{OpenHarmony.p12,OpenHarmonyApplication.pem,OpenHarmonyProfileDebug.pem,ohos_provision_debug.p7b}` 及历史中的 `freerdp-normal-profile.p7b` 全部出库。
+- 已执行：.gitignore 增补（tools/app/、hapsigner 证书/配置、.signing-backup/）→ 两轮 `git filter-repo --invert-paths`（490 提交）→ `git push --force origin main`（8cf9f97→0118000）。跟踪与全历史校验均为 0 残留。远程仅存 main；`codex/revert-ca7d6ef` 远程已不存在（本地陈旧引用已 prune）。
+- 本地材料：重写前备份至 `.signing-backup/`（已忽略），重写后恢复到 tools/app 与 tools/hapsigner，本地签名不受影响。
+- 轮换准备：已用 keytool 生成 `tools/app/muhub-new.p12`（EC secp256r1，25 年）+ `muhub-new.csr`，强随机密码存 `.signing-backup/muhub-new-password.txt`（均不入库）。
+- 待用户执行：① AGC 用新 CSR 签发 debug/release 证书与 profile 并替换旧材料（旧 p12 自 2026-05-26 起公开，且 M1 泄露的 material 可解密 build-profile 旧密码，旧密钥应视为已泄露，勿复用）；② 密码经 env（HAP_STORE_PASSWORD/HAP_KEY_PASSWORD）或 DevEco 重新加密注入；③ 联系 GitHub Support 清除旧历史的缓存视图与 fork（同 M1 待办）。
+- 副作用披露：force-push 一并公开了此前唯一未推送的提交「feat: display passive RDP connection quality as signal bars」（重写后哈希随历史变化）；全部提交 SHA 已改变，旧哈希引用（CHANGELOG 等）失效。
